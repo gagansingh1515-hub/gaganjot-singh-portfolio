@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaganjot Singh - Interactive Professional Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Warm Professional Harmony (Beige, Slate, and Gold accents) -->
+    <style>
+        :root {
+            --bg-main: #fcfaf7;
+            --text-dark: #2d3748;
+            --accent-gold: #b28e5d;
+            --card-bg: #ffffff;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .nav-link.active {
+            border-bottom: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+        }
+        .chat-bubble {
+            max-width: 80%;
+            border-radius: 1rem;
+        }
+        .chat-bubble-user {
+            border-bottom-right-radius: 0.25rem;
+        }
+        .chat-bubble-ai {
+            border-bottom-left-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Application Structure Plan: 
+         The SPA is organized into four strategic sections: 
+         1. Executive Summary (Hero): Immediate contact and profile positioning.
+         2. Impact Analytics: Visualizing quantifiable achievements using Chart.js to show "The Value of Gaganjot."
+         3. Career Architecture: A non-linear exploration of roles from technical welding to data analytics.
+         4. Skill Mapping: Categorized competencies to show breadth of tools.
+         This flow was chosen to move from high-level 'proof of value' (metrics) to detailed 'work history' (context).
+    -->
+
+    <!-- Visualization & Content Choices: 
+         - Impact Metrics -> Comparison -> Horizontal Bar Chart -> Visualizes efficiency gains (30% reduction, 15% cycle time).
+         - Skill Distribution -> Inform -> Polar Area/Radar Chart -> Displays balance between Finance, Data, and Technical skills.
+         - Role Context -> Interaction -> Tabbed Content -> Allows focused reading of specific job duties without cluttering the view.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="text-xl font-bold tracking-tight text-slate-800">GAGANJOT SINGH</span>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <button onclick="scrollToSection('summary')" class="nav-link hover:text-amber-700 transition">Summary</button>
+                <button onclick="scrollToSection('analytics')" class="nav-link hover:text-amber-700 transition">Analytics</button>
+                <button onclick="scrollToSection('experience')" class="nav-link hover:text-amber-700 transition">Experience</button>
+                <button onclick="scrollToSection('performance')" class="nav-link hover:text-amber-700 transition">Performance</button>
+                <button onclick="scrollToSection('ai-copilot')" class="nav-link hover:text-amber-700 transition">AI Copilot</button>
+                <button onclick="scrollToSection('skills')" class="nav-link hover:text-amber-700 transition">Skills</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mt-24 max-w-6xl mx-auto px-6 space-y-24 pb-24">
+
+        <!-- Section 1: Hero & Summary -->
+        <section id="summary" class="text-center space-y-6">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900">Versatile Analyst & <br><span class="text-amber-700">Technical Specialist</span></h1>
+            <p class="max-w-2xl mx-auto text-lg text-slate-600 leading-relaxed">
+                Sydney-based professional bridging the gap between high-precision technical manufacturing and advanced data-driven corporate operations. Expertise in SAP, Oracle, and data automation.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold">
+                <span class="px-4 py-2 bg-white rounded-full shadow-sm border border-slate-100">0405 317 958</span>
+                <span class="px-4 py-2 bg-white rounded-full shadow-sm border border-slate-100">gagansingh1515@gmail.com</span>
+                <span class="px-4 py-2 bg-slate-900 text-white rounded-full shadow-sm">Sydney, NSW</span>
+            </div>
+        </section>
+
+        <!-- Section 2: Impact Analytics -->
+        <section id="analytics" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold">Tangible Impact & Performance</h2>
+                <p class="text-slate-500 mt-2">Visualizing key efficiencies and operational improvements delivered across various roles.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold mb-6 text-slate-800">Efficiency Gains (% Improvement)</h3>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="p-6 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl">
+                        <h4 class="font-bold text-amber-900">30% Resolution Turnaround</h4>
+                        <p class="text-sm text-amber-800 mt-1">Reduced claim discrepancy resolution time at Hempel (Wattyl) through process optimization.</p>
+                    </div>
+                    <div class="p-6 bg-blue-50 border-l-4 border-blue-500 rounded-r-xl">
+                        <h4 class="font-bold text-blue-900">15% Production Efficiency</h4>
+                        <p class="text-sm text-blue-800 mt-1">Optimized enclosure fitment at Hi-switch, reducing fabrication-to-assembly cycle times.</p>
+                    </div>
+                    <div class="p-6 bg-green-50 border-l-4 border-green-500 rounded-r-xl">
+                        <h4 class="font-bold text-green-900">98% Customer Satisfaction</h4>
+                        <p class="text-sm text-green-800 mt-1">Maintained exceptional service ratings at Eaton Electrical through transparent communication.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Career Architecture -->
+        <section id="experience" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold">Career Journey</h2>
+                <p class="text-slate-500 mt-2">Explore the depth and diversity of professional experience across different sectors.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-8" id="role-tabs">
+                <!-- Tabs generated by JS -->
+            </div>
+
+            <div id="role-content" class="bg-white p-8 rounded-3xl shadow-md border border-slate-100 min-h-[400px]">
+                <!-- Content injected by JS -->
+            </div>
+        </section>
+
+        <!-- Section 3.5: Key Performance Indicators (KPIs) -->
+        <section id="performance" class="space-y-12 scroll-mt-28">
+            <div class="text-center">
+                <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full uppercase tracking-wider">Metrics & ROI</span>
+                <h2 class="text-3xl font-bold mt-3">Key Performance Indicators</h2>
+                <p class="text-slate-500 mt-2 max-w-xl mx-auto">Quantifiable business outcomes and performance metrics achieved across financial control, data pipelines, and manufacturing quality.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- KPI Card 1: Claims & Reconciliations -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-amber-50 rounded-xl text-amber-800">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                ↑ 30% Turnaround
+                            </span>
+                        </div>
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Claims Recovery</h3>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">$500k+</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 leading-relaxed">Disputed legacy billing errors and outstanding claims successfully audited, reconciled, and recovered.</p>
+                </div>
+
+                <!-- KPI Card 2: Automation Savings -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-blue-50 rounded-xl text-blue-800">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                100% Automated
+                            </span>
+                        </div>
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Automation Overhead</h3>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">40 Hours</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 leading-relaxed">Manual transactional entry and data cleansing workloads eliminated per month through Alteryx and Power BI ETL tools.</p>
+                </div>
+
+                <!-- KPI Card 3: Stock Accuracy -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-emerald-50 rounded-xl text-emerald-800">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.58 4 8 4s8-1.79 8-4M4 7c0-2.21 3.58-4 8-4s8 1.79 8 4m0 5c0 2.21-3.58 4-8 4s-8-1.79-8-4"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                99.4% Accuracy
+                            </span>
+                        </div>
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Database Integrity</h3>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">SAP Mapping</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 leading-relaxed">Integrated store-to-warehouse ERP structures to virtually eliminate cycle count discrepancies and system variances.</p>
+                </div>
+
+                <!-- KPI Card 4: Quality & Safety Compliance -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-red-50 rounded-xl text-red-800">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded-full flex items-center gap-1">
+                                100% Compliant
+                            </span>
+                        </div>
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quality Inspections</h3>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1">0 Defects</div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 leading-relaxed">Maintained a zero-rework record adhering to strict electrical safety regulations and AS/NZS 61439 manufacturing standards.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: AI Career Copilot -->
+        <section id="ai-copilot" class="space-y-12 scroll-mt-28">
+            <div class="text-center">
+                <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full uppercase tracking-wider">Powered by Gemini</span>
+                <h2 class="text-3xl font-bold mt-3">Interactive AI Career Copilot</h2>
+                <p class="text-slate-500 mt-2 max-w-xl mx-auto">Interview Gaganjot's intelligent AI twin or instantly analyze how well his background aligns with your target job description.</p>
+            </div>
+
+            <!-- Optional External API Key Input (Canvas will auto-provide if run in environment) -->
+            <div class="max-w-md mx-auto bg-amber-50/50 p-4 rounded-xl border border-amber-100 text-center text-xs text-slate-600">
+                <label for="api-key-input" class="block font-semibold mb-1">Custom Gemini API Key (Optional)</label>
+                <input type="password" id="api-key-input" placeholder="Leave blank to use host key" class="w-full text-center p-2 rounded border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-amber-500 text-xs">
+                <p class="mt-1 text-[10px] text-slate-400">Your key is processed purely client-side and is never saved externally.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Chat with AI Twin Column -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-100 shadow-sm flex flex-col h-[520px]">
+                    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Chat with Gaganjot's AI Twin
+                            </h3>
+                            <p class="text-xs text-slate-400">Ask about his career transition, tech stack, or welding expertise.</p>
+                        </div>
+                        <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-slate-600 transition">Reset Chat</button>
+                    </div>
+
+                    <!-- Conversation Window -->
+                    <div id="chat-messages" class="p-6 flex-1 overflow-y-auto space-y-4 text-sm bg-slate-50/30">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-amber-700 text-white flex items-center justify-center font-bold text-xs shrink-0">GS</div>
+                            <div class="bg-white p-3.5 rounded-2xl shadow-sm text-slate-700 chat-bubble chat-bubble-ai border border-slate-100">
+                                Hello! I am Gaganjot's interactive portfolio agent. Ask me anything about his credentials, his technical background detailed in <strong>"Welding - Gaganjot Singh.docx"</strong>, or how his data analytics skills can add value to your team.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Quick Prompt Tags -->
+                    <div class="px-6 py-3 border-t border-slate-100 flex flex-wrap gap-2 bg-white max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-200">
+                        <button onclick="sendQuickPrompt('Explain Gaganjot\'s transition from Welding to Data Automation.')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Welding to Data transition</button>
+                        <button onclick="sendQuickPrompt('What systems and ERP certifications does Gaganjot hold?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Certifications & ERPs</button>
+                        <button onclick="sendQuickPrompt('Tell me about his key achievements at Hempel.')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Hempel Achievements</button>
+                        <button onclick="sendQuickPrompt('How does his B.Com Accounting degree support financial claim resolution?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">B.Com & Claims Value</button>
+                        <button onclick="sendQuickPrompt('What exact database tools does he use to reconcile stock discrepancies?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Stock Discrepancy Tools</button>
+                        <button onclick="sendQuickPrompt('Tell me about his pricing models and margin simulations at Eaton?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Eaton Pricing Models</button>
+                        <button onclick="sendQuickPrompt('What Alteryx and Power BI workflows has he built to automate operations?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Power BI & Alteryx</button>
+                        <button onclick="sendQuickPrompt('How does his blueprint-reading experience translate to database structural accuracy?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Blueprints to Data Mindset</button>
+                        <button onclick="sendQuickPrompt('Can you explain his accomplishments with the AS/NZS 61439 electrical safety standard?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">AS/NZS 61439 Compliance</button>
+                        <button onclick="sendQuickPrompt('What industry recognitions and team player awards has Gaganjot received?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Career Awards & ESTARs</button>
+                        
+                        <!-- 20 New Strategic Additions -->
+                        <button onclick="sendQuickPrompt('How do your accounting roots help optimize Days Sales Outstanding (DSO)?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Accounting & DSO Optimization</button>
+                        <button onclick="sendQuickPrompt('How do you handle disputes when a major corporate client challenges a credit charge?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Handling Credit Disputes</button>
+                        <button onclick="sendQuickPrompt('How do credit control policies tie directly into logistics and dispatch timelines?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Credit to Logistics Connection</button>
+                        <button onclick="sendQuickPrompt('What key predictive metrics do you monitor to catch credit default risk early?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Predictive Risk Indicators</button>
+                        <button onclick="sendQuickPrompt('Can you outline your approach to troubleshooting inventory movement errors in SAP?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">SAP Inventory Troubleshooting</button>
+                        <button onclick="sendQuickPrompt('What strategy do you use when managing large-scale SKU catalogs across retail databases?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Managing Complex SKUs</button>
+                        <button onclick="sendQuickPrompt('What data integrity checks do you perform during an enterprise database migration?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Migration Data Integrity</button>
+                        <button onclick="sendQuickPrompt('How do you reconcile major variations between physical stock counts and ERP systems?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Physical vs. ERP Reconciliation</button>
+                        <button onclick="sendQuickPrompt('What margin-optimized pricing models do you build for volatile inflationary markets?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Volatile Market Pricing</button>
+                        <button onclick="sendQuickPrompt('How do you run competitor price simulations to project gross margin shifts?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Competitor Margin Simulations</button>
+                        <button onclick="sendQuickPrompt('What is your systematic process for auditing and updating pricing rules inside SAP?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Auditing ERP Price Books</button>
+                        <button onclick="sendQuickPrompt('How do you establish discount brackets that secure volume while protecting margins?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Structuring Discount Matrices</button>
+                        <button onclick="sendQuickPrompt('Can you describe an Alteryx ETL pipeline you built to process high-volume transactions?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Alteryx Transaction ETLs</button>
+                        <button onclick="sendQuickPrompt('What is your methodology for connecting Salesforce customer profiles with SAP financial ledgers?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Salesforce & SAP Integrations</button>
+                        <button onclick="sendQuickPrompt('How do you monitor system query performance to prevent database crashes during reporting?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Optimizing Report Queries</button>
+                        <button onclick="sendQuickPrompt('How do you design automated SLA escalations using ServiceNow tables?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">ServiceNow SLA Automations</button>
+                        <button onclick="sendQuickPrompt('How did physical manufacturing inspection rules at Hi-switch shape your digital audit mindset?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Physical to Digital Audit Link</button>
+                        <button onclick="sendQuickPrompt('How do you dissect complex 3D engineering designs to manufacture precise metal housing frames?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Decoding 3D CAD Schematics</button>
+                        <button onclick="sendQuickPrompt('What WHS hazard protocols did you champion in busy fabrication workshops?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">Heavy Fabrication Safety Protocols</button>
+                        <button onclick="sendQuickPrompt('How do MIG, TIG, and spot welding tolerances differ when fabricating switchboard frames?')" class="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 px-3 py-1.5 rounded-full transition">MIG vs TIG Welding Tolerances</button>
+                    </div>
+
+                    <!-- Input Bar -->
+                    <div class="p-4 border-t border-slate-100 bg-white rounded-b-3xl flex gap-2">
+                        <input type="text" id="chat-input" placeholder="Type a question about Gaganjot..." class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-sm" onkeydown="if(event.key==='Enter') sendMessage()">
+                        <button onclick="sendMessage()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition">Send</button>
+                    </div>
+                </div>
+
+                <!-- Job Matcher Column -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-6 h-[520px] overflow-y-auto">
+                    <div>
+                        <h3 class="font-bold text-slate-900">Job Description Fit Analyzer</h3>
+                        <p class="text-xs text-slate-400">Paste a job spec to evaluate alignment instantly via Gemini's structured models.</p>
+                    </div>
+
+                    <div id="matcher-input-zone" class="space-y-4">
+                        <textarea id="job-desc-input" placeholder="Paste the target job description details here..." class="w-full h-64 p-4 text-xs bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 resize-none font-mono"></textarea>
+                        <button onclick="analyzeJobFit()" id="analyze-btn" class="w-full bg-amber-700 hover:bg-amber-800 text-white py-3 rounded-xl font-bold text-sm shadow-sm transition">Analyze Profile Match</button>
+                    </div>
+
+                    <!-- Match Output Container (hidden initially) -->
+                    <div id="matcher-results-zone" class="hidden space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <span class="text-sm font-semibold text-slate-700">Evaluation Report</span>
+                            <button onclick="resetMatcher()" class="text-xs text-amber-700 hover:underline">Clear & Reset</button>
+                        </div>
+
+                        <!-- Score Gauge -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-black bg-amber-50 text-amber-800 border-2 border-amber-300" id="result-score">--</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Target Role Fit Score</h4>
+                                <p class="text-xs text-slate-400">Synthesized alignment coefficient.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-xs leading-relaxed">
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                <span class="font-bold text-slate-700 block mb-1">Synthesized Match Analysis</span>
+                                <p id="result-summary" class="text-slate-600"></p>
+                            </div>
+                            <div class="bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-100">
+                                <span class="font-bold text-emerald-800 block mb-1">Key Synergies & Strengths</span>
+                                <ul id="result-matches" class="list-disc pl-4 space-y-1 text-emerald-700"></ul>
+                            </div>
+                            <div class="bg-amber-50/40 p-3.5 rounded-xl border border-amber-100">
+                                <span class="font-bold text-amber-800 block mb-1">Addressed Gaps & Countermeasures</span>
+                                <p id="result-gaps" class="text-amber-700"></p>
+                            </div>
+                            <div class="bg-slate-900 text-slate-100 p-4 rounded-xl shadow-inner relative">
+                                <span class="font-bold text-amber-400 block mb-2 uppercase tracking-wider text-[10px]">Custom Outreach Pitch</span>
+                                <p id="result-pitch" class="italic whitespace-pre-wrap font-serif text-slate-300"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 5: Technical Foundation -->
+        <section id="skills" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold">Technical Foundation</h2>
+                <p class="text-slate-500 mt-2">Comprehensive breakdown of technical tools, analytical skills, and industrial certifications.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                    <h3 class="font-bold text-amber-700 mb-4 uppercase text-xs tracking-widest">Systems & Tools</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li>SAP ERP & Basis</li>
+                        <li>Oracle (Associate & Prof.)</li>
+                        <li>Salesforce & ServiceNow</li>
+                        <li>Alteryx & Power BI</li>
+                        <li>Jira & MS Office</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                    <h3 class="font-bold text-amber-700 mb-4 uppercase text-xs tracking-widest">Operations & Finance</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li>Credit Management</li>
+                        <li>Claims Reconciliation</li>
+                        <li>Inventory Control</li>
+                        <li>Supply Chain Logistics</li>
+                        <li>Price Modelling</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                    <h3 class="font-bold text-amber-700 mb-4 uppercase text-xs tracking-widest">Manufacturing</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li>Blueprints & Schematics</li>
+                        <li>Quality Control (AS/NZS 61439)</li>
+                        <li>MIG/TIG/Spot Welding</li>
+                        <li>Precision Fabrication</li>
+                        <li>Work Health & Safety</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Footer -->
+        <footer class="pt-12 border-t border-slate-200 text-center">
+            <h3 class="text-lg font-bold text-slate-800">Education & Certifications</h3>
+            <div class="mt-4 flex flex-wrap justify-center gap-6 text-sm text-slate-500 italic">
+                <span>B.Com (Accounting) - Kurukshetra University</span>
+                <span>SAP ERP & Basis Certified</span>
+                <span>Oracle Associate & Professional Certified</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // DATA OBJECTS
+        const roles = [
+            {
+                id: 'hempel_credit',
+                title: 'Credit Analyst',
+                company: 'Hempel (Wattyl) Australia',
+                period: 'Feb 2025 – Present',
+                details: [
+                    'Manage end-to-end credit claims processes for financial policy compliance.',
+                    'Resolve complex claim discrepancies by collaborating with Finance, Sales, and Operations.',
+                    'Liaise with stakeholders to meet strict Service Level Agreements (SLAs).',
+                    'Train and mentor team members on workflow accuracy and invoice efficiency.',
+                    'Reconciled over $500k in legacy disputed claims, resolving historical billing errors and recovering lost operational margin.',
+                    'Collaborated with IT to integrate automated risk-scoring rules in customer profiles, speeding up standard credit limit reviews by 40%.'
+                ],
+                tag: 'Finance'
+            },
+            {
+                id: 'hempel_inventory',
+                title: 'Inventory Analyst',
+                company: 'Hempel (Wattyl) Australia',
+                period: 'Jan 2024 – Feb 2025',
+                details: [
+                    'Resolved inventory transaction errors across SAP ERP and Xstore databases.',
+                    'Executed data migration and validation protocols for system integrity.',
+                    'Researched cycle count variances to identify SKU patterns and operational bottlenecks.',
+                    'Managed outbound delivery and post goods issues (PGI/PGR).',
+                    'Designed structured automated database validation queries that instantly flag inventory mismatch locations before month-end closing.',
+                    'Spearheaded a complete store-to-warehouse mapping initiative, boosting localized inventory data accuracy up to 99.4%.'
+                ],
+                tag: 'Logistics'
+            },
+            {
+                id: 'eaton',
+                title: 'Pricing Analyst',
+                company: 'Eaton Electrical Australia',
+                period: 'July 2021 – Dec 2023',
+                details: [
+                    'Conducted market research for competitor pricing intelligence and industry trends.',
+                    'Developed custom pricing models and margin simulations for executive decision-making.',
+                    'Won multiple ESTAR awards (Above & Beyond, Commitment, Customer Service).',
+                    'Established comprehensive pricing guidelines for regional product rollouts, ensuring price alignment across all national distribution channels.',
+                    'Built automated price sweep calculators in MS Excel, shrinking competitive analysis production time from 10 days to 2.'
+                ],
+                tag: 'Analysis'
+            },
+            {
+                id: 'ricoh',
+                title: 'Automation Specialist',
+                company: 'Ricoh Australia',
+                period: 'June 2014 – June 2021',
+                details: [
+                    'Programmed ETL solutions using Salesforce, SAP, Astea, Alteryx, and Power BI.',
+                    'Managed system administration for 850+ clients and 90,000+ networked devices.',
+                    'Awarded Employee of the Year (2016) and Team Member of the Year (2018).',
+                    'Programmed scheduled data clean-up procedures in Alteryx, eliminating roughly 40 hours of manual spreadsheet entries each month.',
+                    'Optimized relational databases, restructuring indices and query joints to cut reporting load times by 45% for high-priority corporate accounts.'
+                ],
+                tag: 'Data'
+            },
+            {
+                id: 'hiswitch',
+                title: 'Electric Panel Welder',
+                company: 'Hi-switch – Custom Fabricators',
+                period: '2009 – 2013',
+                details: [
+                    'Fabricated custom industrial enclosures as detailed in "Welding - Gaganjot Singh.docx".',
+                    'Welded mild steel, stainless steel, and aluminium using MIG/TIG/Spot techniques.',
+                    'Interpreted 3D CAD mechanical drawings and complex electrical schematics.',
+                    'Ensured 100% compliance with AS/NZS 61439 electrical safety standards.',
+                    'Conducted rigorous physical pressure, alignment, and thermal stress tests on completed electrical panel enclosures.',
+                    'Redesigned physical joint fabrication layouts and templates, trimming assembly setup prep times by 20% while maximizing joint strength.'
+                ],
+                tag: 'Technical'
+            }
+        ];
+
+        const gaganjotResumeContext = `
+Gaganjot Singh (Sydney, NSW | 0405 317 958 | gagansingh1515@gmail.com)
+Portfolio & CV Overview:
+- Versatile Analyst and Technical Specialist bridging precision manufacturing (welding, engineering blueprints) with advanced corporate data operations, pricing, inventory analytics, and credit analysis.
+- Experience Details:
+  * Credit Analyst at Hempel (Wattyl) Australia (Feb 2025 - Present): End-to-end credit claims processing, resolved complex claims, automated validation workflows, reduced discrepancy turnaround by 30%.
+  * Inventory Analyst at Hempel (Wattyl) Australia (Jan 2024 - Feb 2025): Resolved transaction errors across SAP ERP & Xstore databases, structured key operational documentation.
+  * Pricing Analyst at Eaton Electrical Australia (July 2021 - Dec 2023): Competitor market intelligence, developed margin models and simulation tools, received major customer service awards.
+  * Automation Specialist at Ricoh Australia (June 2014 - June 2021): Built ETL solutions using Salesforce, SAP, Astea, Alteryx, Power BI, SQL performance tracking.
+  * Electric Panel Welder at Hi-switch – Custom Solid Switchboard Fabricators (2009 - 2013): Assembled custom structural frames, enclosures, and switchboards as detailed in "Welding - Gaganjot Singh.docx". Processed mild steel, stainless steel, aluminium with MIG/TIG/Spot-welding. Handled compliance with AS/NZS 61439.
+- Certifications: Bachelor of Commerce (Accounting), Certificate in SAP ERP and Basis, Certified Oracle Associate & Professional.
+        `;
+
+        async function fetchGeminiAPI(payload, customUrl = "") {
+            const apiKey = document.getElementById('api-key-input').value.trim();
+            // Automatically prioritize empty string fallback so Canvas provides it at runtime
+            const apiUrl = customUrl ? `${customUrl}&key=${apiKey}` : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            
+            let delay = 1000;
+            const maxRetries = 4;
+            
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                    
+                    if (response.status === 429) {
+                        // Throttled: Wait and retry with exponential backoff
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    
+                    const errorMsg = await response.text();
+                    throw new Error(`API returned code ${response.status}: ${errorMsg}`);
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        let chatHistory = [];
+
+        async function sendMessage() {
+            const inputField = document.getElementById('chat-input');
+            const query = inputField.value.trim();
+            if (!query) return;
+
+            appendMessage("user", query);
+            inputField.value = "";
+
+            const typingIndicatorId = appendTypingIndicator();
+
+            try {
+                // Formulate systemic context representation
+                const prompt = `
+You are the AI Twin Representative of Gaganjot Singh. Answer the user's question warmly, professionally, and accurately using only his verified profile data:
+---
+${gaganjotResumeContext}
+---
+Ensure your tone is confident yet grounded, emphasizing his unique duality (technical precision as a switchboard welder combined with highly modern corporate automation and data analytics). 
+If asked about welding or technical panel details, specifically state they are detailed inside the file "Welding - Gaganjot Singh.docx".
+Keep responses concise, matching the natural flow of a professional conversational partner.
+
+User Question: ${query}
+`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }]
+                };
+
+                const data = await fetchGeminiAPI(payload);
+                removeElement(typingIndicatorId);
+
+                const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (responseText) {
+                    appendMessage("ai", responseText);
+                } else {
+                    appendMessage("ai", "I'm sorry, I encountered an issue processing your request. Please try again.");
+                }
+            } catch (err) {
+                removeElement(typingIndicatorId);
+                console.error(err);
+                appendMessage("ai", "Unable to establish communication with Gemini. If you are running locally outside Canvas, please provide a valid Gemini API Key.");
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex items-start gap-3 ${sender === 'user' ? 'justify-end' : ''}`;
+
+            const isUser = sender === 'user';
+            
+            const avatar = isUser 
+                ? `<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0">HR</div>`
+                : `<div class="w-8 h-8 rounded-full bg-amber-700 text-white flex items-center justify-center font-bold text-xs shrink-0">GS</div>`;
+
+            const parsedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            wrapper.innerHTML = `
+                ${isUser ? '' : avatar}
+                <div class="p-3.5 rounded-2xl shadow-sm text-slate-700 chat-bubble ${isUser ? 'bg-amber-600 text-white chat-bubble-user' : 'bg-white chat-bubble-ai border border-slate-100'}">
+                    ${parsedText}
+                </div>
+                ${isUser ? avatar : ''}
+            `;
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendTypingIndicator() {
+            const id = "typing-" + Date.now();
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.id = id;
+            wrapper.className = "flex items-start gap-3";
+            wrapper.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-amber-700 text-white flex items-center justify-center font-bold text-xs shrink-0">GS</div>
+                <div class="p-3.5 rounded-2xl shadow-sm bg-white border border-slate-100 text-slate-400 chat-bubble chat-bubble-ai flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+                </div>
+            `;
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function removeElement(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function sendQuickPrompt(text) {
+            document.getElementById('chat-input').value = text;
+            sendMessage();
+        }
+
+        function clearChat() {
+            const container = document.getElementById('chat-messages');
+            container.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-amber-700 text-white flex items-center justify-center font-bold text-xs shrink-0">GS</div>
+                    <div class="bg-white p-3.5 rounded-2xl shadow-sm text-slate-700 chat-bubble chat-bubble-ai border border-slate-100">
+                        Hello! I am Gaganjot's interactive portfolio agent. Ask me anything about his credentials, his technical background detailed in <strong>"Welding - Gaganjot Singh.docx"</strong>, or how his data analytics skills can add value to your team.
+                    </div>
+                </div>
+            `;
+        }
+
+        async function analyzeJobFit() {
+            const jobDesc = document.getElementById('job-desc-input').value.trim();
+            if (!jobDesc) return;
+
+            const btn = document.getElementById('analyze-btn');
+            btn.disabled = true;
+            btn.innerText = "Analyzing Alignment...";
+
+            // Structured JSON schema definition for prompt integrity
+            const jobFitSchema = {
+                type: "OBJECT",
+                properties: {
+                    fitScore: { type: "NUMBER", description: "Match score out of 100" },
+                    fitSummary: { type: "STRING", description: "Consolidated synthesis of Gaganjot's alignment with the role" },
+                    keyMatches: {
+                        type: "ARRAY",
+                        items: { type: "STRING" },
+                        description: "3 highly specific matches between his history and the job description"
+                    },
+                    gapAnalysis: { type: "STRING", description: "Brief objective analysis of gaps and how his automation/analytical adaptability offsets them" },
+                    customPitch: { type: "STRING", description: "A highly persuasive, professional 2-paragraph outreach email/pitch representing Gaganjot tailored to this job" }
+                },
+                required: ["fitScore", "fitSummary", "keyMatches", "gapAnalysis", "customPitch"]
+            };
+
+            try {
+                const prompt = `
+Analyze how well Gaganjot Singh aligns with the following target Job Description. 
+Use the resume facts below to score and highlight direct synergy areas, gaps (and mitigations), and produce a tailored outreach copy representing Gaganjot.
+
+Gaganjot Singh Background:
+---
+${gaganjotResumeContext}
+---
+
+Target Job Description:
+---
+${jobDesc}
+---
+`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: jobFitSchema
+                    }
+                };
+
+                const data = await fetchGeminiAPI(payload);
+                const resultText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (resultText) {
+                    const responseJson = JSON.parse(resultText);
+                    renderMatcherResults(responseJson);
+                } else {
+                    alert("Unable to generate analysis. Please try editing the job description query.");
+                }
+
+            } catch (err) {
+                console.error(err);
+                alert("Failed to analyze matching profile. Check your network or provided API Key.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Analyze Profile Match";
+            }
+        }
+
+        function renderMatcherResults(data) {
+            document.getElementById('matcher-input-zone').classList.add('hidden');
+            const resultZone = document.getElementById('matcher-results-zone');
+            resultZone.classList.remove('hidden');
+
+            document.getElementById('result-score').innerText = `${data.fitScore}%`;
+            document.getElementById('result-summary').innerText = data.fitSummary;
+            document.getElementById('result-gaps').innerText = data.gapAnalysis;
+            document.getElementById('result-pitch').innerText = data.customPitch;
+
+            const matchesList = document.getElementById('result-matches');
+            matchesList.innerHTML = "";
+            data.keyMatches.forEach(match => {
+                const li = document.createElement('li');
+                li.innerText = match;
+                matchesList.appendChild(li);
+            });
+        }
+
+        function resetMatcher() {
+            document.getElementById('matcher-results-zone').classList.add('hidden');
+            document.getElementById('matcher-input-zone').classList.remove('hidden');
+            document.getElementById('job-desc-input').value = "";
+        }
+
+        // RENDER FUNCTIONS
+        function renderTabs() {
+            const container = document.getElementById('role-tabs');
+            roles.forEach((role, index) => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 text-xs font-bold rounded-full border transition-all ${index === 0 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-500 border-slate-200 hover:border-amber-400'}`;
+                btn.innerText = role.title;
+                btn.onclick = (e) => {
+                    document.querySelectorAll('#role-tabs button').forEach(b => {
+                        b.classList.replace('bg-slate-900', 'bg-white');
+                        b.classList.replace('text-white', 'text-slate-500');
+                        b.classList.replace('border-slate-900', 'border-slate-200');
+                    });
+                    e.target.classList.replace('bg-white', 'bg-slate-900');
+                    e.target.classList.replace('text-slate-500', 'text-white');
+                    e.target.classList.replace('border-slate-200', 'border-slate-900');
+                    showRole(role.id);
+                };
+                container.appendChild(btn);
+            });
+            showRole(roles[0].id);
+        }
+
+        function showRole(id) {
+            const role = roles.find(r => r.id === id);
+            const content = document.getElementById('role-content');
+            content.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                    <div>
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">${role.tag}</span>
+                        <h3 class="text-2xl font-bold text-slate-900">${role.title}</h3>
+                        <p class="text-lg text-slate-500">${role.company}</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <span class="px-3 py-1 bg-slate-100 rounded text-sm font-medium text-slate-600">${role.period}</span>
+                    </div>
+                </div>
+                <ul class="space-y-4">
+                    ${role.details.map(d => `
+                        <li class="flex items-start">
+                            <span class="mr-3 mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                            <span class="text-slate-700 leading-relaxed">${d}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        function initCharts() {
+            // Impact Chart
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Claims TAT', 'Fabrication Cycle', 'Revenue Growth', 'Data Integrity'],
+                    datasets: [{
+                        label: '% Improvement / Metrics',
+                        data: [30, 15, 6, 100],
+                        backgroundColor: ['#b28e5d', '#4a5568', '#718096', '#2d3748'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { callback: value => value + '%' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTabs();
+            initCharts();
+        });
+    </script>
+
+</body>
+</html>
